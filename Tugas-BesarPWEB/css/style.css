@@ -284,4 +284,28 @@ text-decoration: none;
     font-size: 11px;
 }
 
-/* login */
+/* tombol */
+
+/* Tombol Show/Hide Password */
+#togglePassword {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin-top: 8px;
+}
+
+#togglePassword:hover {
+    background-color: #e2e8f0;
+    color: #1e293b;
+}
+
+#togglePassword:active {
+    transform: scale(0.97);
+}
+
