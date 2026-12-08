@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Indonesian News</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/style.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;600&display=swap"
         rel="stylesheet">
@@ -24,7 +24,7 @@
     </div>
 
     <div class="Login">
-        <a href="login.html" class="login-btn">Login</a>
+        <a href="admin/login.php" class="login-btn">Login</a>
     </div>
     
 
@@ -56,7 +56,7 @@
             </div>
 
             <div class="hero-img">
-                <img src="../images/pupupapa.jpg" alt="">
+                <img src="images/pupupapa.jpg" alt="">
             </div>
         </section>
 
@@ -80,7 +80,7 @@
             <!-- Berita 1 -->
             <div class="berita-item">
                 <div class="placeholder">
-                    <img src="../images/pupupapa.jpg" alt="">
+                    <img src="images/pupupapa.jpg" alt="">
                 </div>
                 <div class="berita-body">
                     <span class="kategori">POLITIK</span>
@@ -88,10 +88,10 @@
                     <div class="meta">12 Oktober 2026 • 3 min baca</div>
                 </div>
             </div>
-            <!-- Berita 2 (gambar gelap berisi teks) -->
+            <!-- Berita 2 -->
             <div class="berita-item">
                 <div class="placeholder gelap">
-                    <img src="../images/new.png" alt="">
+                    <img src="images/new.png" alt="">
                 </div>
                 <div class="berita-body">
                     <span class="kategori">EKONOMI</span>
@@ -99,10 +99,10 @@
                     <div class="meta">12 Oktober 2026 • 4 min baca</div>
                 </div>
             </div>
-            <!-- Berita 3 (gambar coklat) -->
+            <!-- Berita 3 -->
             <div class="berita-item">
                 <div class="placeholder coklat">
-                    <img src="../images/warteg.jpg" alt="">
+                    <img src="images/warteg.jpg" alt="">
                 </div>
                 <div class="berita-body">
                     <span class="kategori">INTERNASIONAL</span>
@@ -113,7 +113,7 @@
             <!-- Berita 4 -->
             <div class="berita-item">
                 <div class="placeholder">
-                    <img src="../images/gub.png" alt="">
+                    <img src="images/gub.png" alt="">
                 </div>
                 <div class="berita-body">
                     <span class="kategori">TEKNOLOGI</span>

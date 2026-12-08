@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login Admin - The Indonesian News</title>
+    <title>The Indonesian News</title>
 
     <link rel="stylesheet" href="../css/login.css">
 
@@ -17,6 +17,8 @@
 
 <body>
 
+   
+
     <div class="login-container">
 
         <div class="login-card">
@@ -24,17 +26,15 @@
             <!-- Logo -->
             <div class="brand">
                 <h1>The Indonesian News</h1>
-                <p>Administrator</p>
             </div>
 
             <!-- Judul -->
             <div class="login-header">
                 <h2>Selamat Datang</h2>
-                <p>Silakan masuk ke akun administrator Anda.</p>
             </div>
 
             <!-- Form Login -->
-            <form id="loginform">
+            <form id="loginform" action="proses-login.php" method="post">
 
                 <div class="form-group">
                     <label for="email">Email</label>
@@ -52,7 +52,6 @@
     <div class="password-wrapper">
         <input type="password" id="password" name="password"
                placeholder="Masukkan password">
-
         <button type="button" id="togglePassword">Lihat</button>
     </div>
 </div>
@@ -67,7 +66,7 @@
 
             <!-- Kembali ke Beranda -->
             <div class="back-home">
-                <a href="index.html">← Kembali ke Beranda</a>
+                <a href="../index.php">← Kembali ke Beranda</a>
             </div>
 
         </div>
