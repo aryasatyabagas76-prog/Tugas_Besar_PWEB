@@ -2,10 +2,10 @@
 
 class Connection{
     private $conn;
-    private $user = 'root';//username mysql
-    private $password = '';//password mysql
-    private $host = 'localhost';//tp server
-    private $dbname = 'indonesian_news';//nama database 
+    private $user = 'root';
+    private $password = '';
+    private $host = 'localhost';
+    private $dbname = 'indonesian_news';
 
     
     public function __construct()
