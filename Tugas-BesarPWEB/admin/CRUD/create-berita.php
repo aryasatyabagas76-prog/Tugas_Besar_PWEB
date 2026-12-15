@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['login'])) {
-    header('location: login.php');
+    header('location: ../login.php');
     exit;
 }
 
@@ -11,7 +11,6 @@ $berita = new Berita();
 $error = '';
 $kategoriList = ['POLITIK', 'EKONOMI', 'TEKNOLOGI', 'INTERNASIONAL', 'OLAHRAGA'];
 
-// Nilai awal form (dipakai lagi kalau validasi gagal, supaya isian tidak hilang)
 $judul    = '';
 $kategori = '';
 $isi      = '';
@@ -32,6 +31,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 ?>
+
+<!-- Navbar -->
+<?php $base = ''; require __DIR__ . '../../Nav/navbar.php'; ?>
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -48,25 +51,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body>
 
-<!-- NAVBAR -->
-<header class="Navbar">
-    <div class="brand">
-        <h1>The Indonesian News</h1>
-    </div>
 
-    <div class="Login">
-        <a href="logout.php" class="login-btn">Logout</a>
-    </div>
-</header>
-
-<!-- BAR ADMIN -->
 <div class="admin-bar">
     <a href="kelola-berita.php" class="btn-kelola">&larr; Kembali ke Kelola Berita</a>
 </div>
 
 <main class="admin-wrap">
     <h2 class="admin-title">Tambah Berita</h2>
-    <p class="admin-sub">Isi form di bawah untuk menambahkan berita baru.</p>
+    <p class="admin-sub"></p>
 
     <?php if ($error): ?>
         <div class="alert gagal"><?= htmlspecialchars($error) ?></div>
