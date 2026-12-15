@@ -120,3 +120,348 @@
     color: #666;
     font-size: 0.9rem;
 }
+
+.admin-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #1a1a1a;
+    color: #fff;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+}
+
+.btn-tambah {
+    background: #f4c430;
+    color: #1a1a1a;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-panel {
+    background: #f5f5f5;
+    padding: 30px 20px;
+}
+
+.form-panel[hidden] {
+    display: none;
+}
+
+.form-kotak {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 24px;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-head h3 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+}
+
+.btn-tutup {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.admin-form label {
+    display: block;
+    font-weight: 600;
+    margin: 14px 0 6px;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.btn-simpan {
+    margin-top: 18px;
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.admin-aksi {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.admin-aksi .btn-edit,
+.admin-aksi .btn-hapus {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+.btn-edit {
+    background: #2563eb;
+}
+
+.btn-hapus {
+    background: #c0392b;
+}
+
+.admin-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #1a1a1a;
+    color: #fff;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-kelola {
+    background: #f4c430;
+    color: #1a1a1a;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.admin-wrap {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.admin-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 6px;
+}
+
+.admin-sub {
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.admin-card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+.aksi-cell {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-edit,
+.btn-hapus {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    color: #fff;
+    font-size: 0.85rem;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-edit { background: #2563eb; }
+.btn-hapus { background: #c0392b; }
+
+.form-inline { margin: 0; }
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.alert.sukses {
+    background: #e6f6ea;
+    color: #1d6b35;
+}
+.admin-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #1a1a1a;
+    color: #fff;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-kelola {
+    background: #f4c430;
+    color: #1a1a1a;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.admin-wrap {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.admin-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 6px;
+}
+
+.admin-sub {
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.admin-card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+.aksi-cell {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-edit,
+.btn-hapus {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    color: #fff;
+    font-size: 0.85rem;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-edit { background: #2563eb; }
+.btn-hapus { background: #c0392b; }
+
+.form-inline { margin: 0; }
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.alert.sukses {
+    background: #e6f6ea;
+    color: #1d6b35;
+}
+.admin-form label {
+    display: block;
+    font-weight: 600;
+    margin: 14px 0 6px;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.form-aksi {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.btn-simpan {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-batal {
+    color: #444;
+    text-decoration: none;
+    padding: 10px 14px;
+}
+
+.alert.gagal {
+    background: #fdecea;
+    color: #a12622;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
