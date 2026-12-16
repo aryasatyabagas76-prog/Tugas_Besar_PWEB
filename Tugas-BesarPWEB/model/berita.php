@@ -26,17 +26,17 @@ class Berita extends Connection
         return $stmt->get_result()->fetch_assoc();
     }
 
-    public function tambah($judul, $kategori, $isi, $tanggal)
+    public function tambah($judul, $kategori, $isi, $tanggal, $gambar)
     {
-        $stmt = $this->conn->prepare("INSERT INTO berita (judul, kategori, isi, tanggal) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("ssss", $judul, $kategori, $isi, $tanggal);
+        $stmt = $this->conn->prepare("INSERT INTO berita (judul, kategori, isi, tanggal, gambar) VALUES (?, ?, ?, ?, ?)");
+        $stmt->bind_param("sssss", $judul, $kategori, $isi, $tanggal, $gambar);
         return $stmt->execute();
     }
 
-    public function ubah($id, $judul, $kategori, $isi, $tanggal)
+    public function ubah($id, $judul, $kategori, $isi, $tanggal, $gambar)
     {
-        $stmt = $this->conn->prepare("UPDATE berita SET judul = ?, kategori = ?, isi = ?, tanggal = ? WHERE id_berita = ?");
-        $stmt->bind_param("ssssi", $judul, $kategori, $isi, $tanggal, $id);
+        $stmt = $this->conn->prepare("UPDATE berita SET judul = ?, kategori = ?, isi = ?, tanggal = ?, gambar = ? WHERE id_berita = ?");
+        $stmt->bind_param("sssssi", $judul, $kategori, $isi, $tanggal, $gambar, $id);
         return $stmt->execute();
     }
 
@@ -45,5 +45,48 @@ class Berita extends Connection
         $stmt = $this->conn->prepare("DELETE FROM berita WHERE id_berita = ?");
         $stmt->bind_param("i", $id);
         return $stmt->execute();
+    }
+
+    public function uploadGambar($file)
+    {
+        if ($file === null || $file['error'] === UPLOAD_ERR_NO_FILE) {
+            return [null, null];
+        }
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            return [null, 'Upload gambar gagal (kode ' . $file['error'] . ').'];
+        }
+
+        $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+        if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
+            return [null, 'Format gambar harus JPG, PNG, WEBP, atau GIF.'];
+        }
+        if ($file['size'] > 2 * 1024 * 1024) {
+            return [null, 'Ukuran gambar maksimal 2 MB.'];
+        }
+        if (@getimagesize($file['tmp_name']) === false) {
+            return [null, 'File yang dipilih bukan gambar yang valid.'];
+        }
+
+        $folder = __DIR__ . '/../uploads/berita/';
+        if (!is_dir($folder)) {
+            mkdir($folder, 0777, true);
+        }
+
+        $nama = bin2hex(random_bytes(8)) . '.' . $ext;
+        if (!move_uploaded_file($file['tmp_name'], $folder . $nama)) {
+            return [null, 'Gagal menyimpan gambar ke server.'];
+        }
+        return [$nama, null];
+    }
+
+    public function hapusGambar($nama)
+    {
+        if (!$nama) {
+            return;
+        }
+        $path = __DIR__ . '/../uploads/berita/' . basename($nama);
+        if (is_file($path)) {
+            unlink($path);
+        }
     }
 }

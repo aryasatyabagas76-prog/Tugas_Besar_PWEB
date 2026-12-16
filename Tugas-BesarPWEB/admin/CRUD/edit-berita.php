@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['login'])) {
-    header('location: login.php');
+    header('location: ../login.php');
     exit;
 }
 
@@ -33,14 +33,27 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif (!in_array($kategori, $kategoriList, true)) {
         $error = 'Kategori tidak valid.';
     } else {
-        $berita->ubah($id, $judul, $kategori, $isi, $data['tanggal']);
-        header('location: kelola-berita.php?pesan=ubah');
-        exit;
+        [$gambarBaru, $errGambar] = $berita->uploadGambar($_FILES['gambar'] ?? null);
+
+        if ($errGambar) {
+            $error = $errGambar;
+        } else {
+            if ($gambarBaru !== null) {
+                $berita->hapusGambar($data['gambar']);
+                $gambarSimpan = $gambarBaru;
+            } else {
+                $gambarSimpan = $data['gambar'];
+            }
+
+            $berita->ubah($id, $judul, $kategori, $isi, $data['tanggal'], $gambarSimpan);
+            header('location: kelola-berita.php?pesan=ubah');
+            exit;
+        }
     }
 }
 ?>
 <!-- Navbar -->
-<?php $base = ''; require __DIR__ . '../../Nav/navbar.php'; ?>
+<?php $base = '../'; require __DIR__ . '/../Nav/navbar.php'; ?>
 
 <!DOCTYPE html>
 <html lang="id">
@@ -58,21 +71,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <body>
 
-<!-- BAR ATMIN -->
+<!-- BAR ADMIN -->
 <div class="admin-bar">
     <a href="kelola-berita.php" class="btn-kelola">&larr; Kembali ke Kelola Berita</a>
 </div>
 
 <main class="admin-wrap">
     <h2 class="admin-title">Edit Berita</h2>
-    <p class="admin-sub"></p>
+    <p class="admin-sub">Ubah isi berita, lalu simpan perubahan.</p>
 
     <?php if ($error): ?>
         <div class="alert gagal"><?= htmlspecialchars($error) ?></div>
     <?php endif; ?>
 
     <section class="admin-card">
-        <form method="post" action="edit-berita.php" class="admin-form">
+        <form method="post" action="edit-berita.php" class="admin-form" enctype="multipart/form-data">
             <input type="hidden" name="id_berita" value="<?= $id ?>">
 
             <label for="judul">Judul</label>
@@ -80,10 +93,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <label for="kategori">Kategori</label>
             <select id="kategori" name="kategori" required>
+                <option value="">-- Pilih kategori --</option>
                 <?php foreach ($kategoriList as $k): ?>
                     <option value="<?= $k ?>" <?= $kategori === $k ? 'selected' : '' ?>><?= $k ?></option>
                 <?php endforeach; ?>
             </select>
+
+            <label for="gambar">Gambar</label>
+            <?php if (!empty($data['gambar'])): ?>
+                <img src="../../uploads/berita/<?= htmlspecialchars($data['gambar']) ?>" class="preview-gambar" alt="">
+                <p class="form-hint">Gambar saat ini. Pilih file baru hanya jika ingin menggantinya.</p>
+            <?php else: ?>
+                <p class="form-hint">Belum ada gambar.</p>
+            <?php endif; ?>
+            <input type="file" id="gambar" name="gambar" accept="image/*">
+            <p class="form-hint">Format JPG, PNG, WEBP, atau GIF. Maksimal 2 MB.</p>
 
             <label for="isi">Isi Berita</label>
             <textarea id="isi" name="isi" rows="8" required><?= htmlspecialchars($isi) ?></textarea>

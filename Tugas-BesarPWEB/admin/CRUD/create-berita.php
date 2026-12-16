@@ -25,16 +25,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } elseif (!in_array($kategori, $kategoriList, true)) {
         $error = 'Kategori tidak valid.';
     } else {
-        $berita->tambah($judul, $kategori, $isi, date('Y-m-d'));
-        header('location: kelola-berita.php?pesan=tambah');
-        exit;
+        [$gambar, $errGambar] = $berita->uploadGambar($_FILES['gambar'] ?? null);
+
+        if ($errGambar) {
+            $error = $errGambar;
+        } else {
+            $berita->tambah($judul, $kategori, $isi, date('Y-m-d'), $gambar);
+            header('location: kelola-berita.php?pesan=tambah');
+            exit;
+        }
     }
 }
 ?>
 
 <!-- Navbar -->
-<?php $base = ''; require __DIR__ . '../../Nav/navbar.php'; ?>
-
+<?php $base = '../'; require __DIR__ . '/../Nav/navbar.php'; ?>
 <!DOCTYPE html>
 <html lang="id">
 
@@ -65,8 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <?php endif; ?>
 
     <section class="admin-card">
-        <form method="post" action="../../admin/CRUD/create-berita.php" class="admin-form">
-
+<form method="post" action="../../admin/CRUD/create-berita.php" class="admin-form" enctype="multipart/form-data">
             <label for="judul">Judul</label>
             <input type="text" id="judul" name="judul" value="<?= htmlspecialchars($judul) ?>"
                    placeholder="Masukkan judul berita" required>
@@ -78,6 +82,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     <option value="<?= $k ?>" <?= $kategori === $k ? 'selected' : '' ?>><?= $k ?></option>
                 <?php endforeach; ?>
             </select>
+            <label for="gambar">Gambar</label>
+            <input type="file" id="gambar" name="gambar" accept="image/*">
+            <p class="form-hint">Format JPG, PNG, WEBP, atau GIF. Maksimal 2 MB. Boleh dikosongkan.</p>
 
             <label for="isi">Isi Berita</label>
             <textarea id="isi" name="isi" rows="8" placeholder="Tulis isi berita di sini"

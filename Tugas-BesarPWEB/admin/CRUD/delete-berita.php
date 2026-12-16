@@ -12,7 +12,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if ($id > 0) {
         $berita = new Berita();
-        $berita->hapus($id);
+        $data = $berita->ambil($id);
+
+        if ($data) {
+            $berita->hapusGambar($data['gambar']);
+            $berita->hapus($id);
+        }
+
         header('location: kelola-berita.php?pesan=hapus');
         exit;
     }
