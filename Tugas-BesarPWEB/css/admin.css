@@ -492,3 +492,107 @@
 .tanpa-gambar {
     color: #999;
 }
+/* ===== Bar admin: statistik dan info ===== */
+.admin-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 14px;
+    color: #374151;
+}
+
+.admin-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.admin-stat {
+    color: #6b7280;
+}
+
+.admin-stat strong {
+    color: #111;
+}
+
+.admin-tombol {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-kelola.btn-utama {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+}
+
+/* ===== Tombol admin di hero ===== */
+.admin-aksi-hero {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.admin-aksi-hero .btn-kelola {
+    background: rgba(255, 255, 255, 0.92);
+    color: #111;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.admin-aksi-hero form {
+    margin: 0;
+}
+
+.admin-aksi-hero .btn-hapus {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===== Tombol kecil di kartu strip ===== */
+.admin-aksi-kartu {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 4;
+    display: flex;
+    gap: 6px;
+}
+
+.admin-aksi-kartu a,
+.admin-aksi-kartu button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #111;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-aksi-kartu form {
+    margin: 0;
+}
+
+.admin-aksi-kartu .hapus {
+    background: #b42318;
+    color: #fff;
+}

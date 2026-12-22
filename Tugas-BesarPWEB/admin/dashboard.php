@@ -4,9 +4,35 @@ if (!isset($_SESSION['login'])) {
     header('location: login.php');
     exit;
 }
+
+require_once '../model/berita.php';
+$berita = new Berita();
+$semua  = $berita->semua();
+
+$utama    = $semua[0] ?? null;
+$trending = array_slice($semua, 0, 5);     // slider + Latest Update
+$lainnya  = array_slice($semua, 1);
+$besar    = array_slice($lainnya, 0, 3);
+$kecil    = array_slice($lainnya, 3);
+
+$total   = count($semua);
+$hariIni = count(array_filter($semua, fn($b) => $b['tanggal'] === date('Y-m-d')));
+
+$gambarFallback = '../images/pupupapa.jpg';
+
+function gambarBeritaAdmin($gambar, $fallback)
+{
+    return !empty($gambar) ? '../uploads/berita/' . htmlspecialchars($gambar) : $fallback;
+}
+
+function ringkasAdmin($teks, $panjang = 180)
+{
+    $teks = trim(strip_tags($teks));
+    return mb_strlen($teks) > $panjang ? mb_substr($teks, 0, $panjang) . '...' : $teks;
+}
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
@@ -22,118 +48,122 @@ if (!isset($_SESSION['login'])) {
 <body>
 
 <!-- NAVBAR -->
-<header class="Navbar">
-    <button class="menu-btn" aria-label="Buka menu">
-        ☰
-    </button>
-
-    <div class="brand">
-        <h1>The Indonesian News</h1>
-    </div>
-
-    <div class="Login">
-        <a href="logout.php" class="login-btn">Logout</a>
-    </div>
-
-    <nav class="nav-menu">
-        <ul>
-            <li><a href="dashboard.php">Beranda</a></li>
-            <li><a href="#">Politik</a></li>
-            <li><a href="#">Ekonomi</a></li>
-            <li><a href="#">Teknologi</a></li>
-            <li><a href="#">Internasional</a></li>
-            <li><a href="#">Olahraga</a></li>
-        </ul>
-    </nav>
-</header>
+<?php $base = '../'; require __DIR__ . '/Nav/navbar.php'; ?>
 
 <!-- BAR ADMIN -->
 <div class="admin-bar">
-    <span>Mode Admin: <strong>bagas@gmail.com</strong></span>
-    <a href="/admin/CRUD/kelola-berita.php" class="btn-kelola">Kelola Berita</a>
-</div>
-
-<!-- HERO -->
-<div class="hero-wrap">
-    <section class="Hero">
-        <div class="hero-text">
-            <span class="tag">Terbaru</span>
-            <h1>Fufufafa Adalah ******?! Banyak Orang Berspekulasi Bahwa Fufufafa Adalah ******</h1>
-            <p>Penelusuran digital dan netizen mengaitkan akun Fufufafa dengan Gibran karena kemiripan jejak digital
-                yang mengarah patokan, serta isi unggahan yang sering menyinggung tokoh politik seperti Prabowo
-                Subianto, Susilo Bambang Yudhoyono, dan Anies Baswedan, meskipun beberapa artis.</p>
-            <div class="date">12 Oktober 2026</div>
-            <a href="#" class="button">Baca Selengkapnya</a>
-        </div>
-
-        <div class="hero-img">
-            <img src="../images/pupupapa.jpg" alt="">
-        </div>
-    </section>
-
-    <div class="trending">
-        <h2>TRENDING</h2>
-        <ol>
-            <li><a href="#">Fufufafa Adalah ******?! Banyak Orang Berspekulasi Bahwa Fufufafa Adalah ******</a></li>
-            <li><a href="#">Ternyata BLurb Adalah Herb Di Minion Movie!!</a></li>
-            <li><a href="#">Cristiano Ronaldo Asli Cianjur? Berikut Ciri-Ciri Ronaldo Adalah Orang Cianjur</a></li>
-            <li><a href="#">Sebuah Fosil Dinosaurus di temukan di jeglo, velociraptor ternyata pernah jalan ke joglo!</a></li>
-            <li><a href="#">Penemuan Serpihan Kota Atlantis Di Bawah Jangari!!</a></li>
-        </ol>
+    <div class="admin-info">
+        <span class="admin-badge">Admin</span>
+        <span><?= htmlspecialchars($_SESSION['email'] ?? 'bagas@gmail.com') ?></span>
+        <span class="admin-stat"><strong><?= $total ?></strong> berita</span>
+        <span class="admin-stat"><strong><?= $hariIni ?></strong> hari ini</span>
+    </div>
+    <div class="admin-tombol">
+        <a href="CRUD/create-berita.php" class="btn-kelola btn-utama">+ Tambah Berita</a>
+        <a href="CRUD/kelola-berita.php" class="btn-kelola">Kelola Berita</a>
+        <a href="../index.php" class="btn-kelola">Lihat Situs</a>
     </div>
 </div>
 
-<!-- DAFTAR BERITA -->
+<!-- HERO SLIDER + LATEST UPDATE -->
+<div class="hero-wrap">
+
+    <div class="hero-slider" data-slider>
+        <?php if (!empty($trending)): ?>
+            <?php foreach ($trending as $i => $s): ?>
+                <section class="Hero slide<?= $i === 0 ? ' aktif' : '' ?>">
+                    <div class="hero-img">
+                        <img src="<?= gambarBeritaAdmin($s['gambar'], $gambarFallback) ?>" alt="">
+                    </div>
+
+                    <div class="hero-text">
+                        <span class="tag">Terbaru</span>
+                        <h1><?= htmlspecialchars($s['judul']) ?></h1>
+                        <p><?= htmlspecialchars(ringkasAdmin($s['isi'])) ?></p>
+                        <div class="date"><?= date('d M Y', strtotime($s['tanggal'])) ?></div>
+                        <a href="../berita-detail.php?id=<?= (int) $s['id_berita'] ?>" class="button">Baca Selengkapnya</a>
+
+                        <div class="admin-aksi-hero">
+                            <a href="CRUD/edit-berita.php?id=<?= (int) $s['id_berita'] ?>" class="btn-kelola">Edit</a>
+                            <form method="post" action="CRUD/delete-berita.php"
+                                  onsubmit="return confirm('Hapus berita ini?');">
+                                <input type="hidden" name="id_berita" value="<?= (int) $s['id_berita'] ?>">
+                                <button type="submit" class="btn-hapus">Hapus</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            <?php endforeach; ?>
+
+            <?php if (count($trending) > 1): ?>
+                <div class="hero-dots">
+                    <?php foreach ($trending as $i => $s): ?>
+                        <button type="button" class="hero-dot<?= $i === 0 ? ' aktif' : '' ?>"
+                                aria-label="Tampilkan berita <?= $i + 1 ?>"></button>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        <?php else: ?>
+            <section class="Hero slide aktif">
+                <div class="hero-text">
+                    <span class="tag">Terbaru</span>
+                    <h1>Belum ada berita</h1>
+                    <p>Tambahkan berita lewat tombol <strong>+ Tambah Berita</strong> di atas.</p>
+                </div>
+            </section>
+        <?php endif; ?>
+    </div>
+
+    <aside class="trending">
+        <h2>Latest Update</h2>
+        <ol>
+            <?php foreach ($trending as $t): ?>
+                <li>
+                    <a href="../berita-detail.php?id=<?= (int) $t['id_berita'] ?>">
+                        <?= htmlspecialchars($t['judul']) ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+    </aside>
+
+</div>
+
+<!-- DAFTAR BERITA: dua baris yang bisa digeser -->
+<?php if (!empty($lainnya)): ?>
 <section class="berita">
     <h2>Berita Lainnya</h2>
-    <div class="berita-box">
 
-        <div class="berita-item">
-            <div class="placeholder">
-                <img src="../images/pupupapa.jpg" alt="">
-            </div>
-            <div class="berita-body">
-                <span class="kategori">POLITIK</span>
-                <h3><a href="#">Fufufafa Adalah Gibran?! Banyak Orang Berspekulasi Bahwa Fufufafa Adalah Gibran</a></h3>
-                <div class="meta">12 Oktober 2026 • 3 min baca</div>
-            </div>
-        </div>
+    <?php foreach (['besar' => $besar, 'kecil' => $kecil] as $jenis => $grup): ?>
+        <?php if (!empty($grup)): ?>
+            <div class="berita-box strip row-<?= $jenis ?>">
+                <?php foreach ($grup as $b): ?>
+                    <div class="berita-item">
+                        <div class="admin-aksi-kartu">
+                            <a href="CRUD/edit-berita.php?id=<?= (int) $b['id_berita'] ?>">Edit</a>
+                            <form method="post" action="CRUD/delete-berita.php"
+                                  onsubmit="return confirm('Hapus berita ini?');">
+                                <input type="hidden" name="id_berita" value="<?= (int) $b['id_berita'] ?>">
+                                <button type="submit" class="hapus">Hapus</button>
+                            </form>
+                        </div>
 
-        <div class="berita-item">
-            <div class="placeholder gelap">
-                <img src="../images/new.png" alt="">
-            </div>
-            <div class="berita-body">
-                <span class="kategori">EKONOMI</span>
-                <h3><a href="#">Rupiah Menguat Di Tahun 2027! Apakah ini saatnya?!</a></h3>
-                <div class="meta">12 Oktober 2026 • 4 min baca</div>
-            </div>
-        </div>
+                        <div class="placeholder">
+                            <img src="<?= gambarBeritaAdmin($b['gambar'], $gambarFallback) ?>" alt="">
+                        </div>
 
-        <div class="berita-item">
-            <div class="placeholder coklat">
-                <img src="../images/warteg.jpg" alt="">
+                        <div class="berita-body">
+                            <span class="kategori"><?= htmlspecialchars($b['kategori']) ?></span>
+                            <h3><a href="../berita-detail.php?id=<?= (int) $b['id_berita'] ?>"><?= htmlspecialchars($b['judul']) ?></a></h3>
+                            <div class="meta"><?= date('d M Y', strtotime($b['tanggal'])) ?></div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
             </div>
-            <div class="berita-body">
-                <span class="kategori">INTERNASIONAL</span>
-                <h3><a href="#">Cristiano Ronaldo, Messi, Dan Neymar jr Berkunjung ke sebuah Warung Nasi Di Cianjur!</a></h3>
-                <div class="meta">12 Oktober 2026 • 4 min baca</div>
-            </div>
-        </div>
-
-        <div class="berita-item">
-            <div class="placeholder">
-                <img src="../images/gub.png" alt="">
-            </div>
-            <div class="berita-body">
-                <span class="kategori">TEKNOLOGI</span>
-                <h3><a href="#">Startup Lokal Hadirkan Solusi AI untuk Pendidikan</a></h3>
-                <div class="meta">12 Oktober 2026 • 3 min baca</div>
-            </div>
-        </div>
-
-    </div>
+        <?php endif; ?>
+    <?php endforeach; ?>
 </section>
+<?php endif; ?>
 
 <!-- FOOTER -->
 <footer class="footer">
@@ -180,6 +210,120 @@ if (!isset($_SESSION['login'])) {
         <span>Dibuat dengan &hearts; untuk pembaca.</span>
     </div>
 </footer>
+
+<script src="../js/hero-slider.js"></script>
+<script>
+document.querySelectorAll('.berita-box.strip').forEach(function (strip) {
+    const base = Array.from(strip.children);
+    if (!base.length) return;
+    const n = base.length;
+    let period = 0;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'strip-wrap';
+    strip.parentNode.insertBefore(wrap, strip);
+    wrap.appendChild(strip);
+
+    const kiri = document.createElement('button');
+    kiri.className = 'strip-nav kiri';
+    kiri.innerHTML = '&#8249;';
+    kiri.setAttribute('aria-label', 'Geser ke kiri');
+
+    const kanan = document.createElement('button');
+    kanan.className = 'strip-nav kanan';
+    kanan.innerHTML = '&#8250;';
+    kanan.setAttribute('aria-label', 'Geser ke kanan');
+
+    wrap.appendChild(kiri);
+    wrap.appendChild(kanan);
+
+    function gapStrip() {
+        return parseFloat(getComputedStyle(strip).columnGap) || 0;
+    }
+
+    function bangun() {
+        strip.classList.add('loop');
+
+        strip.innerHTML = '';
+        base.forEach(el => strip.appendChild(el.cloneNode(true)));
+        const gap = gapStrip();
+        const kids = Array.from(strip.children);
+        const rawW = kids[n - 1].getBoundingClientRect().right - kids[0].getBoundingClientRect().left;
+
+        const k = Math.max(1, Math.ceil((strip.clientWidth + gap) / (rawW + gap)));
+
+        strip.innerHTML = '';
+        for (let g = 0; g < 3; g++) {
+            for (let r = 0; r < k; r++) {
+                base.forEach(el => strip.appendChild(el.cloneNode(true)));
+            }
+        }
+
+        const all = strip.children;
+        period = all[k * n].getBoundingClientRect().left - all[0].getBoundingClientRect().left;
+        strip.scrollLeft = period;
+    }
+
+    strip.addEventListener('scroll', function () {
+        if (!period) return;
+        if (strip.scrollLeft < period) {
+            strip.scrollLeft += period;
+        } else if (strip.scrollLeft >= period * 2) {
+            strip.scrollLeft -= period;
+        }
+    });
+
+    let isDown = false, startX = 0, startLeft = 0, moved = false;
+
+    strip.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        isDown = true;
+        moved = false;
+        startX = e.clientX;
+        startLeft = strip.scrollLeft;
+        strip.classList.add('dragging');
+    });
+
+    window.addEventListener('pointermove', function (e) {
+        if (!isDown) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        strip.scrollLeft = startLeft - dx;
+    });
+
+    window.addEventListener('pointerup', function () {
+        if (!isDown) return;
+        isDown = false;
+        strip.classList.remove('dragging');
+    });
+
+    strip.addEventListener('click', function (e) {
+        if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    }, true);
+
+    strip.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+            strip.scrollLeft += e.deltaX;
+            e.preventDefault();
+        }
+    }, { passive: false });
+
+    const langkah = () => strip.firstElementChild.getBoundingClientRect().width + gapStrip();
+    kiri.addEventListener('click', () => strip.scrollBy({ left: -langkah(), behavior: 'smooth' }));
+    kanan.addEventListener('click', () => strip.scrollBy({ left: langkah(), behavior: 'smooth' }));
+
+    let timer;
+    window.addEventListener('resize', function () {
+        clearTimeout(timer);
+        timer = setTimeout(bangun, 200);
+    });
+
+    bangun();
+});
+</script>
 
 </body>
 </html>

@@ -2,6 +2,9 @@
 
 require_once 'Connection.php';
 
+// Satu-satunya daftar kategori. Kalau ada kategori baru, ubah di sini saja.
+const KATEGORI_BERITA = ['POLITIK', 'EKONOMI', 'TEKNOLOGI', 'INTERNASIONAL', 'OLAHRAGA'];
+
 class Berita extends Connection
 {
     private $conn;
@@ -13,10 +16,14 @@ class Berita extends Connection
     }
 
     public function semua()
-    {
-        $result = $this->conn->query("SELECT * FROM berita ORDER BY tanggal DESC, id_berita DESC");
-        return $result->fetch_all(MYSQLI_ASSOC);
-    }
+{
+    $result = $this->conn->query(
+        "SELECT b.*, k.nama AS kategori FROM berita b
+         LEFT JOIN kategori k ON k.id_kategori = b.id_kategori
+         ORDER BY b.tanggal DESC, b.id_berita DESC"
+    );
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
 
     public function ambil($id)
     {

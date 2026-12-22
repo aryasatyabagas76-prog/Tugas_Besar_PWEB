@@ -8,10 +8,8 @@ if (!isset($_SESSION['login'])) {
 require_once '../../model/berita.php';
 $berita = new Berita();
 
-$kategoriList = ['POLITIK', 'EKONOMI', 'TEKNOLOGI', 'INTERNASIONAL', 'OLAHRAGA'];
 $error = '';
-
-$id = (int) ($_POST['id_berita'] ?? $_GET['id'] ?? 0);
+$id    = (int) ($_POST['id_berita'] ?? $_GET['id'] ?? 0);
 
 $data = $id > 0 ? $berita->ambil($id) : null;
 if (!$data) {
@@ -23,14 +21,14 @@ $judul    = $data['judul'];
 $kategori = $data['kategori'];
 $isi      = $data['isi'];
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $judul    = trim($_POST['judul'] ?? '');
     $kategori = trim($_POST['kategori'] ?? '');
     $isi      = trim($_POST['isi'] ?? '');
 
     if ($judul === '' || $kategori === '' || $isi === '') {
         $error = 'Judul, kategori, dan isi berita wajib diisi.';
-    } elseif (!in_array($kategori, $kategoriList, true)) {
+    } elseif (!in_array($kategori, KATEGORI_BERITA, true)) {
         $error = 'Kategori tidak valid.';
     } else {
         [$gambarBaru, $errGambar] = $berita->uploadGambar($_FILES['gambar'] ?? null);
@@ -38,23 +36,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if ($errGambar) {
             $error = $errGambar;
         } else {
-            if ($gambarBaru !== null) {
-                $berita->hapusGambar($data['gambar']);
-                $gambarSimpan = $gambarBaru;
-            } else {
-                $gambarSimpan = $data['gambar'];
-            }
+            // Pakai gambar baru jika ada, kalau tidak pakai gambar lama
+            $gambarSimpan = $gambarBaru ?? $data['gambar'];
 
             $berita->ubah($id, $judul, $kategori, $isi, $data['tanggal'], $gambarSimpan);
+
+            // File lama dihapus SETELAH database berhasil diubah
+            if ($gambarBaru !== null && !empty($data['gambar'])) {
+                $berita->hapusGambar($data['gambar']);
+            }
+
             header('location: kelola-berita.php?pesan=ubah');
             exit;
         }
     }
 }
 ?>
-<!-- Navbar -->
-<?php $base = '../'; require __DIR__ . '/../Nav/navbar.php'; ?>
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -70,6 +67,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </head>
 
 <body>
+
+<!-- Navbar -->
+<?php $base = '../'; require __DIR__ . '/../Nav/navbar.php'; ?>
 
 <!-- BAR ADMIN -->
 <div class="admin-bar">
@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <label for="kategori">Kategori</label>
             <select id="kategori" name="kategori" required>
                 <option value="">-- Pilih kategori --</option>
-                <?php foreach ($kategoriList as $k): ?>
+                <?php foreach (KATEGORI_BERITA as $k): ?>
                     <option value="<?= $k ?>" <?= $kategori === $k ? 'selected' : '' ?>><?= $k ?></option>
                 <?php endforeach; ?>
             </select>
