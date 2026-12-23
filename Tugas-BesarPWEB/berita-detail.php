@@ -85,6 +85,8 @@ function paragrafArtikel($teks)
     </nav>
 </header>
 
+
+<a href="index.php" class="button-gelap">Kembali ke Beranda</a>
 <?php if (!$artikel): ?>
 
     <main class="artikel-kosong">

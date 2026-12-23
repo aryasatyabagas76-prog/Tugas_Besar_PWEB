@@ -8,6 +8,6 @@
     </div>
 
     <div class="Login">
-        <a href="logout.php" class="login-btn">Logout</a>
+        <a href="logout.php" class="login-btn">LogOut</a>
     </div>
 </header>

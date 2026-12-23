@@ -1,5 +1,4 @@
 <?php
-session_start();
 require_once 'Connection.php';
 
 class Auth extends Connection{
@@ -19,7 +18,6 @@ class Auth extends Connection{
         if($result->num_rows > 0){
             $row = $result->fetch_assoc();
             if(password_verify($password, $row['password'])){
-                $_SESSION['login'] = $row['id_pengguna'];
                 return $row['id_pengguna'];
             }else{
                 return false;

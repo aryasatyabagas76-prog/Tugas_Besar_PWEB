@@ -69,7 +69,9 @@ function labelKategori($k)
     </div>
 
     <div class="Login">
-        <a href="admin/login.php" class="login-btn">Login</a>
+
+
+        <a href="<?='admin/login.php?modul=login&nav==login'?>" class="login-btn">Login</a>
     </div>
 
     <nav class="nav-menu">

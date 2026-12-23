@@ -1,23 +1,22 @@
 <?php
+session_start();
+require_once '../model/Auth.php';
 
-require('../model/Auth.php');
-
-$auth = new Auth();
-if($_SERVER['REQUEST_METHOD']=="POST"){
-    $email = $_POST['email'];
-    $password = $_POST['password'];
-
-    $login = $auth->login($email, $password);
-    if($login){
-        header('location: dashboard.php');
-    }else{
-    ?>
-<script>
-alert('invalid login!')
-</script>
-<meta http-equiv='refresh' content='0; url=login.php'>
-<?php    
-    }
-}else{
-        header('location: login.php');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('location: login.php');
+    exit;
 }
+
+$auth       = new Auth();
+$idPengguna = $auth->login(trim($_POST['email'] ?? ''), $_POST['password'] ?? '');
+
+if ($idPengguna) {
+    session_regenerate_id(true);
+    $_SESSION['login'] = $idPengguna;
+    $_SESSION['email'] = trim($_POST['email']);
+    header('location: dashboard.php');
+    exit;
+}
+
+header('location: login.php?gagal=1');
+exit;

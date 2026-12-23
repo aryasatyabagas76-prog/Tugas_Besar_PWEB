@@ -10,7 +10,7 @@ $berita = new Berita();
 $semua  = $berita->semua();
 
 $utama    = $semua[0] ?? null;
-$trending = array_slice($semua, 0, 5);     // slider + Latest Update
+$trending = array_slice($semua, 0, 5); 
 $lainnya  = array_slice($semua, 1);
 $besar    = array_slice($lainnya, 0, 3);
 $kecil    = array_slice($lainnya, 3);
@@ -59,8 +59,7 @@ function ringkasAdmin($teks, $panjang = 180)
         <span class="admin-stat"><strong><?= $hariIni ?></strong> hari ini</span>
     </div>
     <div class="admin-tombol">
-        <a href="CRUD/create-berita.php" class="btn-kelola btn-utama">+ Tambah Berita</a>
-        <a href="CRUD/kelola-berita.php" class="btn-kelola">Kelola Berita</a>
+        <a href="<?='CRUD/kelola-berita.php?x=bW9kdWw9YmVyaXRhJm5hdj1rZWxvbGE%3D'?>" class="btn-kelola btn-utama">Kelola Berita</a>
         <a href="../index.php" class="btn-kelola">Lihat Situs</a>
     </div>
 </div>

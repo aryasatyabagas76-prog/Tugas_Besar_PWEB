@@ -1,11 +1,11 @@
 <?php
 session_start();
 if (!isset($_SESSION['login'])) {
-    header('location: ../login.php');
+    header('location: ../../login.php');
     exit;
 }
 
-require_once '../../model/Kategori.php';
+require_once '../../model/kategori.php';
 $kategori = new Kategori();
 
 $error = '';

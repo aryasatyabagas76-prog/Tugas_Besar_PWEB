@@ -38,8 +38,11 @@ if (isset($_GET['pesan'])) {
 <!-- BAR ADMIN -->
 <div class="admin-bar">
     <a href="../dashboard.php" class="btn-kelola">&larr; Kembali ke Dashboard</a>
-    <a href="kategori/kelola-kategori.php" class="btn-kelola">Create Kategori</a>
-    <a href="create-berita.php" class="btn-kelola">+ Tambah Berita</a>
+
+    <div class="admin-tombol">
+        <a href="kategori/kelola-kategori.php" class="btn-kelola">Kelola Kategori</a>
+        <a href="create-berita.php" class="btn-kelola btn-utama">+ Tambah Berita</a>
+    </div>
 </div>
 
 <main class="admin-wrap">

@@ -1,3 +1,10 @@
+<?php
+session_start();
+if (!empty($_SESSION['login'])) {
+    header('location: dashboard.php');
+    exit;
+}
+?>
 
 <!DOCTYPE html>
 <html lang="id">
